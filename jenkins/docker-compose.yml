@@ -1,0 +1,44 @@
+# ===========================================================================
+# Jenkins server (runs separately from the TaskFlow app).
+#
+# Start it from the "jenkins" folder:
+#   docker compose up -d --build
+# Optional public tunnel for the GitHub webhook (needs NGROK_AUTHTOKEN in jenkins/.env):
+#   docker compose --profile tunnel up -d
+# ===========================================================================
+name: jenkins
+
+services:
+  jenkins:
+    build: .
+    image: taskflow-jenkins:latest
+    container_name: jenkins
+    # Root is needed to use Docker Desktop's socket. Fine for a local
+    # learning setup; on a shared server use a dedicated docker group instead.
+    user: root
+    ports:
+      - "8080:8080"     # Jenkins web UI  -> http://localhost:8080
+      - "50000:50000"   # agent port (for adding build agents later)
+    volumes:
+      - jenkins_home:/var/jenkins_home                # jobs, config, history survive restarts
+      - /var/run/docker.sock:/var/run/docker.sock     # lets Jenkins control Docker Desktop
+    restart: unless-stopped
+
+  # Public HTTPS URL that forwards to Jenkins, so GitHub can reach your PC.
+  # Only started with:  docker compose --profile tunnel up -d
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: jenkins-ngrok
+    profiles: ["tunnel"]
+    command: ["http", "jenkins:8080"]
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:-}
+    ports:
+      - "4040:4040"     # ngrok dashboard -> http://localhost:4040 (shows your public URL)
+    depends_on:
+      - jenkins
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:
+    name: jenkins-home

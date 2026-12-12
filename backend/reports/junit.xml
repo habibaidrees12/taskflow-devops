@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="17" failures="0" errors="0" time="2.511">
+  <testsuite name="health endpoints" errors="0" failures="0" skipped="0" timestamp="2026-12-12T18:17:41" time="2.307" tests="17">
+    <testcase classname="health endpoints GET /api/health/live returns ok" name="health endpoints GET /api/health/live returns ok" time="0.09">
+    </testcase>
+    <testcase classname="health endpoints GET /api/health reports all services up" name="health endpoints GET /api/health reports all services up" time="0.014">
+    </testcase>
+    <testcase classname="health endpoints GET /api/health returns 503 when the database is down" name="health endpoints GET /api/health returns 503 when the database is down" time="0.008">
+    </testcase>
+    <testcase classname="health endpoints GET /api/health returns 503 when Redis is down" name="health endpoints GET /api/health returns 503 when Redis is down" time="0.008">
+    </testcase>
+    <testcase classname="health endpoints GET /api/info returns the app version" name="health endpoints GET /api/info returns the app version" time="0.011">
+    </testcase>
+    <testcase classname="tasks CRUD creates a task" name="tasks CRUD creates a task" time="0.047">
+    </testcase>
+    <testcase classname="tasks CRUD rejects a missing title" name="tasks CRUD rejects a missing title" time="0.009">
+    </testcase>
+    <testcase classname="tasks CRUD rejects a title longer than 200 characters" name="tasks CRUD rejects a title longer than 200 characters" time="0.008">
+    </testcase>
+    <testcase classname="tasks CRUD rejects invalid JSON" name="tasks CRUD rejects invalid JSON" time="0.026">
+    </testcase>
+    <testcase classname="tasks CRUD lists tasks from the database first, then from the cache" name="tasks CRUD lists tasks from the database first, then from the cache" time="0.037">
+    </testcase>
+    <testcase classname="tasks CRUD creating a task clears the cached list" name="tasks CRUD creating a task clears the cached list" time="0.018">
+    </testcase>
+    <testcase classname="tasks CRUD still serves tasks when Redis is down" name="tasks CRUD still serves tasks when Redis is down" time="0.013">
+    </testcase>
+    <testcase classname="tasks CRUD marks a task as completed" name="tasks CRUD marks a task as completed" time="0.014">
+    </testcase>
+    <testcase classname="tasks CRUD PATCH validates input and returns 404 for unknown tasks" name="tasks CRUD PATCH validates input and returns 404 for unknown tasks" time="0.018">
+    </testcase>
+    <testcase classname="tasks CRUD deletes a task" name="tasks CRUD deletes a task" time="0.017">
+    </testcase>
+    <testcase classname="stats and fallbacks GET /api/stats counts tasks and page views" name="stats and fallbacks GET /api/stats counts tasks and page views" time="0.028">
+    </testcase>
+    <testcase classname="stats and fallbacks unknown API routes return 404 JSON" name="stats and fallbacks unknown API routes return 404 JSON" time="0.007">
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+**/node_modules/
+**/.env
+**/.env.*
+!.env.example
+*.backup
+taskflow-backup.sql
+**/jenkins_home/

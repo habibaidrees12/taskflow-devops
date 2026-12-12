@@ -1,0 +1,108 @@
+# ===========================================================================
+# TaskFlow - 4 containers managed together by Docker Compose
+#
+#   Browser ──► frontend (Nginx :80, published on host :3000)
+#                   │  /api/*
+#                   ▼
+#               backend (Node.js API :5000) ──► database (PostgreSQL :5432)
+#                                          └──► redis    (Redis :6379)
+#
+# Networks:
+#   frontend-net : frontend <-> backend
+#   backend-net  : backend <-> database <-> redis   (internal: no internet,
+#                  not reachable from the frontend container)
+#
+# Values like ${DB_PASSWORD:-taskflow_pass} read from the .env file or the
+# environment, and fall back to the default after ":-".
+# ===========================================================================
+name: taskflow
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        APP_VERSION: ${APP_VERSION:-dev}
+    image: taskflow-frontend:${IMAGE_TAG:-latest}
+    container_name: taskflow-frontend
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - frontend-net
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      target: production
+      args:
+        APP_VERSION: ${APP_VERSION:-dev}
+    image: taskflow-backend:${IMAGE_TAG:-latest}
+    container_name: taskflow-backend
+    environment:
+      PORT: 5000
+      NODE_ENV: production
+      DB_HOST: database
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-taskflow}
+      DB_USER: ${DB_USER:-taskflow}
+      DB_PASSWORD: ${DB_PASSWORD:-taskflow_pass}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-redis_pass}
+      CACHE_TTL_SECONDS: ${CACHE_TTL_SECONDS:-30}
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - frontend-net
+      - backend-net
+    restart: unless-stopped
+
+  database:
+    build:
+      context: ./database
+    image: taskflow-database:${IMAGE_TAG:-latest}
+    container_name: taskflow-database
+    environment:
+      POSTGRES_DB: ${DB_NAME:-taskflow}
+      POSTGRES_USER: ${DB_USER:-taskflow}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-taskflow_pass}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - backend-net
+    restart: unless-stopped
+
+  redis:
+    build:
+      context: ./redis
+    image: taskflow-redis:${IMAGE_TAG:-latest}
+    container_name: taskflow-redis
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-redis_pass}
+    volumes:
+      - redis_data:/data
+    networks:
+      - backend-net
+    restart: unless-stopped
+
+networks:
+  frontend-net:
+    name: taskflow-frontend-net
+    driver: bridge
+  backend-net:
+    name: taskflow-backend-net
+    driver: bridge
+    internal: true
+
+volumes:
+  postgres_data:
+    name: taskflow-postgres-data
+  redis_data:
+    name: taskflow-redis-data

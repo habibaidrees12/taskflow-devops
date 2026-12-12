@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Project Management</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo">TF</span>
+        <span>TaskFlow</span>
+      </div>
+
+      <p class="nav-label">WORKSPACE</p>
+      <nav>
+        <a class="nav-link active" href="#dashboard">▦ Dashboard</a>
+        <a class="nav-link" href="#board">▤ My Tasks</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="profile-avatar">T</div>
+        <div>
+          <strong>Team Workspace</strong>
+          <small>Project Management</small>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area" id="dashboard">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">WORKSPACE / OVERVIEW</p>
+          <h1>Project Dashboard</h1>
+          <p class="muted">Manage your team's work in one place.</p>
+        </div>
+        <span id="overall" class="system-pill">Checking systems...</span>
+      </header>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <span>Total Tasks</span>
+          <strong id="stat-total">0</strong>
+          <small>All workspace tasks</small>
+        </article>
+        <article class="stat-card">
+          <span>Completed</span>
+          <strong id="stat-done">0</strong>
+          <small>Successfully finished</small>
+        </article>
+        <article class="stat-card">
+          <span>In Progress</span>
+          <strong id="stat-progress">0</strong>
+          <small>Currently being worked on</small>
+        </article>
+        <article class="stat-card">
+          <span>Pending</span>
+          <strong id="stat-pending">0</strong>
+          <small>Waiting to be started</small>
+        </article>
+      </section>
+
+      <section class="progress-card">
+        <div class="progress-heading">
+          <div>
+            <h2>Project Progress</h2>
+            <p class="muted">Overall task completion</p>
+          </div>
+          <strong id="progress-percent">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill"></div>
+        </div>
+      </section>
+
+      <section class="board-section" id="board">
+        <div class="board-heading">
+          <div>
+            <h2>Kanban Board</h2>
+            <p class="muted">Track tasks through every stage.</p>
+          </div>
+          <span id="source" class="source"></span>
+        </div>
+
+        <form id="task-form" class="task-form">
+          <div class="form-field title-field">
+            <label for="task-input">Task title</label>
+            <input id="task-input" maxlength="200"
+              placeholder="e.g. Build user authentication" required>
+          </div>
+
+          <div class="form-field">
+            <label for="task-assignee">Assignee</label>
+            <input id="task-assignee" maxlength="100"
+              placeholder="Team member">
+          </div>
+
+          <div class="form-field">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="task-date">Due date</label>
+            <input id="task-date" type="date">
+          </div>
+
+          <button type="submit" class="add-button">+ Add Task</button>
+        </form>
+
+        <p id="error" class="error" hidden></p>
+
+        <div class="toolbar">
+          <input id="search-input" type="search"
+            placeholder="Search tasks...">
+          <select id="priority-filter">
+            <option value="all">All priorities</option>
+            <option value="high">High priority</option>
+            <option value="medium">Medium priority</option>
+            <option value="low">Low priority</option>
+          </select>
+        </div>
+
+        <div class="kanban-board">
+          <section class="kanban-column">
+            <div class="column-heading">
+              <span class="column-dot todo-dot"></span>
+              <h3>To Do</h3>
+              <span id="count-todo" class="count">0</span>
+            </div>
+            <div class="task-list" id="list-todo" data-status="todo"></div>
+          </section>
+
+          <section class="kanban-column">
+            <div class="column-heading">
+              <span class="column-dot progress-dot"></span>
+              <h3>In Progress</h3>
+              <span id="count-in_progress" class="count">0</span>
+            </div>
+            <div class="task-list" id="list-in_progress" data-status="in_progress"></div>
+          </section>
+
+          <section class="kanban-column">
+            <div class="column-heading">
+              <span class="column-dot review-dot"></span>
+              <h3>Review</h3>
+              <span id="count-review" class="count">0</span>
+            </div>
+            <div class="task-list" id="list-review" data-status="review"></div>
+          </section>
+
+          <section class="kanban-column">
+            <div class="column-heading">
+              <span class="column-dot done-dot"></span>
+              <h3>Done</h3>
+              <span id="count-done" class="count">0</span>
+            </div>
+            <div class="task-list" id="list-done" data-status="done"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="system-card">
+        <div class="system-heading">
+          <div>
+            <h2>System Health</h2>
+            <p class="muted">Docker application services</p>
+          </div>
+          <span id="source-info"></span>
+        </div>
+        <div class="service-grid">
+          <div><span class="dot" id="svc-frontend"></span> Frontend <small>Nginx</small></div>
+          <div><span class="dot" id="svc-backend"></span> Backend <small>Node.js</small></div>
+          <div><span class="dot" id="svc-database"></span> Database <small>PostgreSQL</small></div>
+          <div><span class="dot" id="svc-redis"></span> Cache <small>Redis</small></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        TaskFlow · DevOps CI/CD Project
+        <span id="deployment-info"></span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
