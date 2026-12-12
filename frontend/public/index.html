@@ -11,116 +11,91 @@
   <div class="app-shell">
     <aside class="sidebar">
       <div class="brand">
-        <span class="logo">TF</span>
+        <div class="brand-icon">T</div>
         <span>TaskFlow</span>
       </div>
 
-      <p class="nav-label">WORKSPACE</p>
       <nav>
-        <a class="nav-link active" href="#dashboard">▦ Dashboard</a>
-        <a class="nav-link" href="#board">▤ My Tasks</a>
+        <button class="nav-link active" id="projectsNav">
+          <span>▦</span> My Projects
+        </button>
       </nav>
 
       <div class="sidebar-bottom">
-        <div class="profile-avatar">T</div>
-        <div>
-          <strong>Team Workspace</strong>
-          <small>Project Management</small>
-        </div>
+        <button class="theme-toggle" id="themeToggle">☾ Dark mode</button>
+        <p>TaskFlow Project Manager</p>
       </div>
     </aside>
 
-    <main class="main-area" id="dashboard">
+    <main class="main-content">
       <header class="topbar">
         <div>
-          <p class="eyebrow">WORKSPACE / OVERVIEW</p>
-          <h1>Project Dashboard</h1>
-          <p class="muted">Manage your team's work in one place.</p>
+          <p class="eyebrow">WORKSPACE</p>
+          <h1 id="pageTitle">My Projects</h1>
         </div>
-        <span id="overall" class="system-pill">Checking systems...</span>
+        <div class="top-actions">
+          <span class="user-avatar">U</span>
+        </div>
       </header>
 
-      <section class="stats-grid">
-        <article class="stat-card">
-          <span>Total Tasks</span>
-          <strong id="stat-total">0</strong>
-          <small>All workspace tasks</small>
-        </article>
-        <article class="stat-card">
-          <span>Completed</span>
-          <strong id="stat-done">0</strong>
-          <small>Successfully finished</small>
-        </article>
-        <article class="stat-card">
-          <span>In Progress</span>
-          <strong id="stat-progress">0</strong>
-          <small>Currently being worked on</small>
-        </article>
-        <article class="stat-card">
-          <span>Pending</span>
-          <strong id="stat-pending">0</strong>
-          <small>Waiting to be started</small>
-        </article>
-      </section>
-
-      <section class="progress-card">
-        <div class="progress-heading">
+      <section id="projectsView">
+        <div class="section-heading">
           <div>
-            <h2>Project Progress</h2>
-            <p class="muted">Overall task completion</p>
+            <h2>Your Projects</h2>
+            <p>Organize your work in one place.</p>
           </div>
-          <strong id="progress-percent">0%</strong>
-        </div>
-        <div class="progress-track">
-          <div id="progress-bar" class="progress-fill"></div>
-        </div>
-      </section>
-
-      <section class="board-section" id="board">
-        <div class="board-heading">
-          <div>
-            <h2>Kanban Board</h2>
-            <p class="muted">Track tasks through every stage.</p>
-          </div>
-          <span id="source" class="source"></span>
+          <button class="primary-button" id="showProjectForm">+ New Project</button>
         </div>
 
-        <form id="task-form" class="task-form">
-          <div class="form-field title-field">
-            <label for="task-input">Task title</label>
-            <input id="task-input" maxlength="200"
-              placeholder="e.g. Build user authentication" required>
+        <form id="projectForm" class="form-panel hidden">
+          <h3 id="projectFormTitle">Create New Project</h3>
+          <input id="projectName" type="text" placeholder="Project name" required maxlength="100">
+          <textarea id="projectDescription" placeholder="Project description (optional)" rows="3"></textarea>
+          <div class="form-actions">
+            <button type="button" class="secondary-button" id="cancelProject">Cancel</button>
+            <button type="submit" class="primary-button">Save Project</button>
           </div>
-
-          <div class="form-field">
-            <label for="task-assignee">Assignee</label>
-            <input id="task-assignee" maxlength="100"
-              placeholder="Team member">
-          </div>
-
-          <div class="form-field">
-            <label for="task-priority">Priority</label>
-            <select id="task-priority">
-              <option value="low">Low</option>
-              <option value="medium" selected>Medium</option>
-              <option value="high">High</option>
-            </select>
-          </div>
-
-          <div class="form-field">
-            <label for="task-date">Due date</label>
-            <input id="task-date" type="date">
-          </div>
-
-          <button type="submit" class="add-button">+ Add Task</button>
         </form>
 
-        <p id="error" class="error" hidden></p>
+        <div id="projectsGrid" class="projects-grid"></div>
+        <p id="projectsEmpty" class="empty-state hidden">No projects yet. Create your first project!</p>
+      </section>
 
-        <div class="toolbar">
-          <input id="search-input" type="search"
-            placeholder="Search tasks...">
-          <select id="priority-filter">
+      <section id="boardView" class="hidden">
+        <div class="board-heading">
+          <div>
+            <button id="backToProjects" class="back-button">← My Projects</button>
+            <h2 id="boardProjectName">Project Board</h2>
+            <p id="boardProjectDescription"></p>
+          </div>
+          <button id="showTaskForm" class="primary-button">+ Add Task</button>
+        </div>
+
+        <form id="taskForm" class="form-panel hidden">
+          <h3 id="taskFormTitle">Create Task</h3>
+          <input id="taskTitle" placeholder="Task title" required maxlength="200">
+          <textarea id="taskDescription" placeholder="Description (optional)" rows="3"></textarea>
+          <div class="form-grid">
+            <label>Priority
+              <select id="taskPriority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+            <label>Due date
+              <input type="date" id="taskDueDate">
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="secondary-button" id="cancelTask">Cancel</button>
+            <button type="submit" class="primary-button">Save Task</button>
+          </div>
+        </form>
+
+        <div class="board-toolbar">
+          <input id="taskSearch" placeholder="Search tasks...">
+          <select id="priorityFilter">
             <option value="all">All priorities</option>
             <option value="high">High priority</option>
             <option value="medium">Medium priority</option>
@@ -129,64 +104,26 @@
         </div>
 
         <div class="kanban-board">
-          <section class="kanban-column">
-            <div class="column-heading">
-              <span class="column-dot todo-dot"></span>
-              <h3>To Do</h3>
-              <span id="count-todo" class="count">0</span>
-            </div>
-            <div class="task-list" id="list-todo" data-status="todo"></div>
-          </section>
-
-          <section class="kanban-column">
-            <div class="column-heading">
-              <span class="column-dot progress-dot"></span>
-              <h3>In Progress</h3>
-              <span id="count-in_progress" class="count">0</span>
-            </div>
-            <div class="task-list" id="list-in_progress" data-status="in_progress"></div>
-          </section>
-
-          <section class="kanban-column">
-            <div class="column-heading">
-              <span class="column-dot review-dot"></span>
-              <h3>Review</h3>
-              <span id="count-review" class="count">0</span>
-            </div>
-            <div class="task-list" id="list-review" data-status="review"></div>
-          </section>
-
-          <section class="kanban-column">
-            <div class="column-heading">
-              <span class="column-dot done-dot"></span>
-              <h3>Done</h3>
-              <span id="count-done" class="count">0</span>
-            </div>
-            <div class="task-list" id="list-done" data-status="done"></div>
-          </section>
-        </div>
-      </section>
-
-      <section class="system-card">
-        <div class="system-heading">
-          <div>
-            <h2>System Health</h2>
-            <p class="muted">Docker application services</p>
+          <div class="kanban-column">
+            <div class="column-heading"><h3>To Do</h3><span id="countTodo">0</span></div>
+            <div class="task-list" data-status="todo" id="todoList"></div>
           </div>
-          <span id="source-info"></span>
-        </div>
-        <div class="service-grid">
-          <div><span class="dot" id="svc-frontend"></span> Frontend <small>Nginx</small></div>
-          <div><span class="dot" id="svc-backend"></span> Backend <small>Node.js</small></div>
-          <div><span class="dot" id="svc-database"></span> Database <small>PostgreSQL</small></div>
-          <div><span class="dot" id="svc-redis"></span> Cache <small>Redis</small></div>
+          <div class="kanban-column">
+            <div class="column-heading"><h3>In Progress</h3><span id="countProgress">0</span></div>
+            <div class="task-list" data-status="in_progress" id="progressList"></div>
+          </div>
+          <div class="kanban-column">
+            <div class="column-heading"><h3>Review</h3><span id="countReview">0</span></div>
+            <div class="task-list" data-status="review" id="reviewList"></div>
+          </div>
+          <div class="kanban-column">
+            <div class="column-heading"><h3>Done</h3><span id="countDone">0</span></div>
+            <div class="task-list" data-status="done" id="doneList"></div>
+          </div>
         </div>
       </section>
 
-      <footer class="footer">
-        TaskFlow · DevOps CI/CD Project
-        <span id="deployment-info"></span>
-      </footer>
+      <div id="toast" class="toast hidden"></div>
     </main>
   </div>
 
